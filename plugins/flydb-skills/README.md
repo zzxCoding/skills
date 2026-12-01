@@ -7,20 +7,20 @@ It includes exactly four skills and their offline references:
 | Skill | Purpose |
 | --- | --- |
 | `flydb` | Route a request to the appropriate workflow. |
-| `flydb-cli-release` | Install and verify releases; use CLI, local Web workbench, JSON/Plan and MCP; diagnose migration and JDBC errors. |
+| `flydb-cli-release` | Install and verify releases; use CLI, the local Web workbench, team service, remote CLI/MCP, and JSON/Plan; diagnose migration and JDBC errors. |
 | `flydb-migration-scripts` | Manage V/R/U scripts, version and directory conventions, and checksum discipline. |
 | `flydb-multi-environment` | Organize database/environment configurations, credential injection, CI approvals, baseline adoption and offline drivers. |
 
 The skill instructions and most references are in Simplified Chinese. You can
 request explanations in English. Guidance targets Flydb CLI 0.3.x (Web requires
-0.3.5+); always verify the installed CLI and its matching documentation first.
+0.3.5+, team service and remote CLI/MCP require 0.3.10+); always verify the installed CLI and its matching documentation first.
 Reading these skills needs no Flydb source checkout. Running Flydb needs Java 8+
 and a separately installed Flydb distribution; its optional MCP host needs
-Node.js 20+. This package installs no hooks, MCP servers, drivers or binaries.
+Node.js 20+ for the local stdio adapter only. A remote team-service endpoint does not require that adapter. This package installs no hooks, MCP servers, drivers or binaries.
 
 ## Install with GitHub Copilot CLI
 
-Clone the immutable plugin release, then install the plugin directory:
+The following historical 1.0.0 tag predates Flydb 0.3.10. For current skills, use the repository’s Skills CLI distribution; the updated package has not been verified against a current Copilot CLI. To reproduce the original tagged install:
 
 ```bash
 git clone --branch flydb-skills-v1.0.0 --depth 1 https://github.com/zzxCoding/skills.git
@@ -28,9 +28,7 @@ copilot plugin install ./skills/plugins/flydb-skills
 copilot plugin list
 ```
 
-The plugin is submitted for Awesome Copilot review; a submission is not a
-marketplace listing. The existing Skills CLI and Claude Code marketplace
-installation paths remain available in the repository README.
+The Awesome Copilot submission was [closed without listing](https://github.com/github/awesome-copilot/issues/2992). Skills CLI and Claude Code marketplace installation paths remain available in the repository README.
 
 ## Example prompts
 

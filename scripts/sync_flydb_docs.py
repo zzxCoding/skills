@@ -21,6 +21,7 @@ DOCUMENTS = {
         "commands", "configuration", "errors", "json-output", "mcp-tools", "web-api",
     )},
     "docs/getting-started/web.md": "web.md",
+    "docs/getting-started/team-service.md": "team-service.md",
     "docs/getting-started/jdbc-integration.md": "jdbc-integration.md",
     "docs/design/11-plan-artifact.md": "plan-artifact.md",
 }

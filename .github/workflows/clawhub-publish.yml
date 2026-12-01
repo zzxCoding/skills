@@ -3,6 +3,10 @@ name: Publish skills to ClawHub
 on:
   workflow_dispatch:
     inputs:
+      version:
+        description: 四个 Flydb 技能共同发布的 SemVer（例如 1.0.4）
+        required: true
+        type: string
       dry_run:
         description: 预检模式（只验证不发布）
         type: boolean
@@ -31,8 +35,11 @@ jobs:
           CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
 
       - name: Publish skills
+        env:
+          SKILL_VERSION: ${{ inputs.version }}
         run: |
           set -eu
+          printf '%s\n' "$SKILL_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
           DRY=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             DRY="--dry-run"
@@ -42,6 +49,7 @@ jobs:
             echo "===== $skill ====="
             clawhub skill publish "skills/$skill" \
               --slug "$skill" \
+              --version "$SKILL_VERSION" \
               --owner zzxCoding \
               --categories development \
               --topics flydb,database-migration,jdbc \
