@@ -44,7 +44,7 @@ python3 -m unittest discover \
 
 ### flydb-cli-release
 
-使用 [Flydb](https://github.com/zzxCoding/Flydb) CLI 发布包完成数据库迁移：Java 预检、发行包获取与校验、CLI 执行、本机 Web 工作台、JSON/Plan、MCP、长迁移与失败现场处置，以及 JDBC 驱动接入。参考已同步 Flydb 0.3.10，涵盖 `flydb serve`、`flydb remote` 与团队服务的 Streamable HTTP MCP。
+使用 [Flydb](https://github.com/zzxCoding/Flydb) CLI 发布包完成数据库迁移：Java 预检、发行包获取与校验、CLI 执行、本机 Web 工作台、JSON/Plan、MCP、长迁移与失败现场处置，以及 JDBC 驱动接入。参考已同步 Flydb v0.3.11，涵盖 Linux 服务启停、可信内网访问、环境管理、`flydb remote` 与团队服务的 Streamable HTTP MCP。
 
 技能自带运行所需参考，按 CLI 0.3.x 维护（Web 入口需 0.3.5+）。先核验目标发行包版本，优先读取其匹配文档，再使用技能副本；源码快照不代表公开 Release 已发布。普通 CLI/Web 需要 Java 8+；本机 stdio Adapter 另需 Node.js 20+，远程服务不依赖该 Adapter。
 
